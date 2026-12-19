@@ -1,0 +1,12 @@
+{
+  "name": "video-use",
+  "version": "0.1.0",
+  "description": "Edit raw footage into a finished video by conversation: transcribe (ElevenLabs Scribe), cut filler and dead air, color grade, burn subtitles, add animation overlays, self-check every cut. Vendored from browser-use/video-use (MIT).",
+  "author": {
+    "name": "Browser Use",
+    "url": "https://github.com/browser-use/video-use"
+  },
+  "homepage": "https://github.com/browser-use/video-use",
+  "license": "MIT",
+  "keywords": ["video", "editing", "ffmpeg", "subtitles", "transcription", "rcit"]
+}

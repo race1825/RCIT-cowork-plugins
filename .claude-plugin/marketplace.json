@@ -16,7 +16,12 @@
       "description": "Race-Conz writing toolkit — proposals, blog posts, web copy, case studies, and RCIT delivery guidelines.",
       "version": "1.0.0",
       "category": "writing",
-      "tags": ["proposals", "writing", "it-consulting", "rcit"]
+      "tags": [
+        "proposals",
+        "writing",
+        "it-consulting",
+        "rcit"
+      ]
     },
     {
       "name": "rcit-design",
@@ -24,7 +29,11 @@
       "description": "Race-Conz design toolkit — synthesizes Stitch projects into a semantic DESIGN.md design system.",
       "version": "1.0.0",
       "category": "design",
-      "tags": ["design", "design-system", "stitch"]
+      "tags": [
+        "design",
+        "design-system",
+        "stitch"
+      ]
     },
     {
       "name": "rcit-seo",
@@ -32,7 +41,11 @@
       "description": "Race-Conz SEO playbook — meta tags, Open Graph, JSON-LD schema, sitemap, robots.txt, performance hints.",
       "version": "1.0.0",
       "category": "seo",
-      "tags": ["seo", "metadata", "schema"]
+      "tags": [
+        "seo",
+        "metadata",
+        "schema"
+      ]
     },
     {
       "name": "caveman",
@@ -40,7 +53,55 @@
       "description": "Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only.",
       "version": "1.0.0",
       "category": "productivity",
-      "tags": ["compression", "tokens", "concise"]
+      "tags": [
+        "compression",
+        "tokens",
+        "concise"
+      ]
+    },
+    {
+      "name": "video-use",
+      "source": "./plugins/video-use",
+      "description": "Edit raw footage into a finished video by conversation — cuts filler, color grades, burns subtitles, adds animation overlays. Needs ffmpeg + an ElevenLabs API key. Vendored from browser-use/video-use (MIT).",
+      "version": "0.1.0",
+      "category": "media",
+      "tags": [
+        "video",
+        "editing",
+        "ffmpeg",
+        "subtitles"
+      ]
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "git-subdir",
+        "url": "heygen-com/hyperframes",
+        "path": "skills",
+        "sha": "e22c576fc8ec2c41220fd68e48644802b1944d7f"
+      },
+      "description": "HeyGen HyperFrames skills — write HTML, render MP4. Compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pinned to a reviewed upstream commit (Apache-2.0). Needs Node.js 22+ and ffmpeg.",
+      "version": "0.10.53",
+      "category": "media",
+      "tags": [
+        "video",
+        "animation",
+        "html",
+        "captions"
+      ],
+      "homepage": "https://hyperframes.heygen.com",
+      "license": "Apache-2.0",
+      "skills": [
+        "./hyperframes",
+        "./hyperframes-cli",
+        "./hyperframes-registry",
+        "./media-use",
+        "./reverse-any-video",
+        "./style-sampling",
+        "./figma",
+        "./slideshow",
+        "./remotion-to-hyperframes"
+      ]
     }
   ]
 }
