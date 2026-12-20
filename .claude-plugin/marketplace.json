@@ -102,6 +102,26 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "feature-dev",
+      "source": {
+        "source": "git-subdir",
+        "url": "anthropics/claude-plugins-official",
+        "path": "plugins/feature-dev",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "description": "Anthropic's guided feature-development workflow: /feature-dev walks through discovery, codebase exploration, clarifying questions, architecture options, implementation and review, using read-only code-explorer, code-architect and code-reviewer agents. Markdown only (no hooks, scripts or MCP). Pinned to a reviewed upstream commit (Apache-2.0).",
+      "version": "1.0.1",
+      "category": "development",
+      "tags": [
+        "feature-development",
+        "code-review",
+        "architecture",
+        "agents"
+      ],
+      "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev",
+      "license": "Apache-2.0"
     }
   ]
 }
