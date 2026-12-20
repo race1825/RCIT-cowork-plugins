@@ -102,6 +102,27 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "obsidian",
+      "source": {
+        "source": "git-subdir",
+        "url": "obsidianmd/obsidian-skills",
+        "path": "plugins/obsidian",
+        "sha": "43d0e1faa2c671b07264cfd5e2406d6f5745eba5"
+      },
+      "description": "Official Obsidian agent skills by Steph Ango (kepano) — Obsidian Flavored Markdown, Bases, JSON Canvas, Obsidian CLI, Obsidian Headless (Sync/Publish), Defuddle web extraction, and Knap templates. Pinned to a reviewed upstream commit (MIT). Markdown-only; obsidian-cli needs the Obsidian desktop app with its CLI turned on; defuddle, knap and obsidian-headless need Node.js.",
+      "version": "1.2.4",
+      "category": "productivity",
+      "tags": [
+        "obsidian",
+        "markdown",
+        "notes",
+        "pkm",
+        "canvas"
+      ],
+      "homepage": "https://obsidian.md/help/skills",
+      "license": "MIT"
     }
   ]
 }
