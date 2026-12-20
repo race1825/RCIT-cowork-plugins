@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **remotion-superpowers** | Full Remotion video studio from Dojo Coding Labs: voiceovers, music and sound effects, stock footage, AI images and clips, TikTok-style captions, transitions, and an AI review loop. Installs from [DojoCodingLabs/remotion-superpowers](https://github.com/DojoCodingLabs/remotion-superpowers) (MIT), pinned to a reviewed commit. | `create-video`, `create-short`, `add-voiceover`, `add-music`, `add-captions`, `add-transitions`, `find-footage`, `review-video` and 7 more |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install remotion-superpowers@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -48,6 +50,14 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Node.js 22+ and `ffmpeg`. The skills run the CLI with `npx hyperframes ...`.
 - The `media-use` scripts send anonymous usage stats to PostHog (no file names or prompt text). Turn it off with `HYPERFRAMES_NO_TELEMETRY=1` or `npx hyperframes telemetry disable`.
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
+- To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
+
+## Remotion Superpowers: what it needs
+
+- Node.js 22.18+ and a Remotion project (`npx create-video@latest`). Its `/setup` skill also installs Remotion's official skills (`npx skills add remotion-dev/skills`).
+- Remotion itself is free for individuals and companies of up to 3 people; bigger teams need a Remotion company license.
+- API keys, all optional except what you use: ElevenLabs (voice, music, SFX) as the `ELEVENLABS_API_KEY` env var; Replicate, Pexels and TwelveLabs keys go in `/plugin` > Installed > remotion-superpowers > Configure options (stored in the system keychain). Never paste keys into chat.
+- Its three MCP servers run locally through `npx` at pinned versions (`replicate-mcp@0.9.0`, `@hanoak/pexels-mcp-server@1.0.2`, `twelvelabs-mcp@1.0.0`). Hooks only check for a missing key and add tips; they need `sh` (Git Bash on Windows).
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
 ## Repo structure

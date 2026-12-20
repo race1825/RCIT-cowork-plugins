@@ -102,6 +102,26 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "remotion-superpowers",
+      "source": {
+        "source": "github",
+        "repo": "DojoCodingLabs/remotion-superpowers",
+        "sha": "b784e09ad1d3e54c21db39878cacc72881edde7b"
+      },
+      "description": "Dojo Coding Labs' video production studio for Remotion: AI voiceovers, music and SFX (ElevenLabs), stock footage (Pexels), AI images and clips (Replicate), TikTok-style captions, transitions, video analysis and review (TwelveLabs). 15 skills, 3 agents, 3 MCP servers. Pinned to a reviewed upstream commit (MIT). Needs Node.js 22.18+ and a Remotion project.",
+      "version": "2.4.0",
+      "category": "media",
+      "tags": [
+        "video",
+        "remotion",
+        "voiceover",
+        "captions",
+        "mcp"
+      ],
+      "homepage": "https://github.com/DojoCodingLabs/remotion-superpowers",
+      "license": "MIT"
     }
   ]
 }
