@@ -102,6 +102,25 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "blender-agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "EL4CTEO/blender-skills",
+        "sha": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "description": "Blender 5.2 LTS / 5.3 workflows — 28 skills and 45 headless tools for modeling, materials, rigging, animation, cameras, rendering, compositing, video editing and export checks. Pinned to a reviewed upstream commit (MIT). Needs Blender 5.2+ and Python 3.9+.",
+      "version": "2.1.1",
+      "category": "media",
+      "tags": [
+        "blender",
+        "3d",
+        "animation",
+        "rendering"
+      ],
+      "homepage": "https://github.com/EL4CTEO/blender-skills",
+      "license": "MIT"
     }
   ]
 }
