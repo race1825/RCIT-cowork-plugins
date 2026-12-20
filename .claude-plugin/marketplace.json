@@ -102,6 +102,25 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "sentry",
+      "source": {
+        "source": "github",
+        "repo": "getsentry/plugin-claude",
+        "sha": "d2388177a1d6b2726d55befcb829908bda149ed8"
+      },
+      "description": "Official Sentry plugin: SDK setup wizards, production issue debugging and stack-trace fixes, alerts and releases, plus Sentry's hosted MCP server (OAuth sign-in, no token in config). Pinned to a reviewed upstream commit (MIT).",
+      "version": "1.4.8",
+      "category": "development",
+      "tags": [
+        "sentry",
+        "debugging",
+        "monitoring",
+        "error-tracking"
+      ],
+      "homepage": "https://github.com/getsentry/plugin-claude",
+      "license": "MIT"
     }
   ]
 }

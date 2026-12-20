@@ -2,7 +2,7 @@
 
 A Claude Cowork / Claude Code plugin marketplace by **Race-Conz IT Solutions**, owned by Horace B. "Race" Briones — Proprietor & Project Manager.
 
-This repo bundles six plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
+This repo bundles seven plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
 
 ## Plugins
 
@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **sentry** | Sentry's official Claude Code plugin: SDK setup for any platform, debugging production issues and stack traces, alerts, releases, plus the hosted [Sentry MCP server](https://mcp.sentry.dev). Pulled from [getsentry/plugin-claude](https://github.com/getsentry/plugin-claude) (MIT), pinned to a reviewed commit. | `sentry-get-started`, `sentry-debug-issue`, `sentry-fix-stack-traces`, `sentry-instrument`, `sentry-create-alert`, `sentry-setup-releases`, `sentry-otel-exporter-setup`, `sentry-snapshots-cocoa` |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install sentry@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +52,18 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## Sentry plugin: sign-in
+
+- The MCP server is Sentry's hosted one at `https://mcp.sentry.dev/mcp`. The first time a Sentry tool runs, Claude opens a browser window to sign in to Sentry with OAuth. No auth token goes in a config file or in chat. In Claude Code you can also run `/mcp` and pick **sentry** to sign in.
+- The skills are markdown only (no scripts or hooks). Setting up an SDK in your own app may install that platform's Sentry package, which Claude will show you before it runs.
+- To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (7 plugins; hyperframes and sentry are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
@@ -81,7 +89,7 @@ RCIT-cowork-plugins/
 
 ## License
 
-MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0.
+MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0. `sentry` is not copied here either; it installs from [getsentry/plugin-claude](https://github.com/getsentry/plugin-claude) under MIT.
 
 ## About
 
