@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **ralph-loop** | Anthropic's Ralph Wiggum loop: a Stop hook feeds the same prompt back after every turn until a completion promise is output or an iteration cap is hit. Pulled from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop) (Apache-2.0), pinned to a reviewed commit. | `/ralph-loop`, `/cancel-ralph`, `/help` |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install ralph-loop@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +52,23 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## Ralph Loop: read before you run it
+
+- **Always pass `--max-iterations`.** The default is unlimited. Every iteration is a full Claude turn, so an uncapped loop on a task that can't finish keeps spending tokens until you stop it. Start with 10 to 20.
+- Add `--completion-promise 'DONE'` and tell Claude in the prompt to output `<promise>DONE</promise>` only when the task is truly finished. Example:
+  ```
+  /ralph-loop "Fix the failing tests in src/. Output <promise>DONE</promise> when all tests pass." --completion-promise "DONE" --max-iterations 15
+  ```
+- Stop a running loop with `/cancel-ralph` (or delete `.claude/ralph-loop.local.md` in the project).
+- Needs `bash`, `jq` and `perl`. On Windows, install Git for Windows (`winget install Git.Git --source winget`) and jq (`winget install jqlang.jq --source winget`). If the hook fails with a WSL error, point `hooks/hooks.json` in the plugin cache at `C:/Program Files/Git/bin/bash.exe` (see the upstream README).
+- The scripts make no network calls; they only read the session transcript and the state file in `.claude/`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (7 plugins; hyperframes and ralph-loop are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
@@ -81,7 +94,7 @@ RCIT-cowork-plugins/
 
 ## License
 
-MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0.
+MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0. `ralph-loop` is not copied either; it installs from [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) under Apache-2.0.
 
 ## About
 

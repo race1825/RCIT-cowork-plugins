@@ -102,6 +102,26 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "ralph-loop",
+      "source": {
+        "source": "git-subdir",
+        "url": "anthropics/claude-plugins-official",
+        "path": "plugins/ralph-loop",
+        "sha": "c9308d8f85c0dd11919e9c9620743e5246980241"
+      },
+      "description": "Anthropic's Ralph Wiggum loop — a Stop hook re-feeds the same prompt until a completion promise or iteration cap. ALWAYS pass --max-iterations (default is unlimited). Needs bash, jq, perl (Git Bash on Windows). Pinned to a reviewed upstream commit (Apache-2.0).",
+      "version": "1.0.1",
+      "category": "productivity",
+      "tags": [
+        "loop",
+        "automation",
+        "iterative",
+        "hooks"
+      ],
+      "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/ralph-loop",
+      "license": "Apache-2.0"
     }
   ]
 }
