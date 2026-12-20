@@ -102,6 +102,25 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "firecrawl",
+      "source": {
+        "source": "github",
+        "repo": "firecrawl/firecrawl-claude-plugin",
+        "sha": "1378a50024342aadee5ff542e1bb09156bcccffb"
+      },
+      "description": "Firecrawl's official plugin — search the live web, scrape pages to clean Markdown, read current docs, papers and filings, with 21 research skills. Uses Firecrawl's hosted MCP server; sign in once with /mcp (no API key in chat). Pinned to a reviewed upstream commit (MIT).",
+      "version": "2.22.0",
+      "category": "research",
+      "tags": [
+        "web-scraping",
+        "search",
+        "research",
+        "mcp"
+      ],
+      "homepage": "https://www.firecrawl.dev",
+      "license": "MIT"
     }
   ]
 }
