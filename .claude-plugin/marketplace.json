@@ -102,6 +102,26 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "framejam",
+      "source": {
+        "source": "git-subdir",
+        "url": "moritzkremb/framejam",
+        "path": "plugin",
+        "sha": "bc45364aff90ba931d350e931291940fdc6e604c"
+      },
+      "description": "FrameJam — pick a video style or playbook, then review renders by clicking the frame and timeline; the agent gets timestamped, pinned feedback and makes the next version. Works with HyperFrames, Remotion or ffmpeg. Local app on localhost:2400 + MCP server. Pinned to a reviewed upstream commit (MIT). Needs Node.js 22+ and ffmpeg.",
+      "version": "0.6.0",
+      "category": "media",
+      "tags": [
+        "video",
+        "review",
+        "storyboard",
+        "hyperframes"
+      ],
+      "homepage": "https://www.framejam.ai",
+      "license": "MIT"
     }
   ]
 }
