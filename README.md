@@ -2,7 +2,7 @@
 
 A Claude Cowork / Claude Code plugin marketplace by **Race-Conz IT Solutions**, owned by Horace B. "Race" Briones — Proprietor & Project Manager.
 
-This repo bundles six plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
+This repo bundles seven plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
 
 ## Plugins
 
@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **obsidian** | Official Obsidian agent skills by Steph Ango (kepano): Obsidian Flavored Markdown, Bases, JSON Canvas, the Obsidian CLI, Obsidian Headless (Sync/Publish), Defuddle web-to-Markdown and Knap templates. Pulled from [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) (MIT), pinned to a reviewed commit. | `obsidian-markdown`, `obsidian-bases`, `json-canvas`, `obsidian-cli`, `obsidian-headless`, `defuddle`, `knap` |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install obsidian@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +52,17 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+**obsidian**
+- Markdown-only skills; nothing runs on install. `obsidian-markdown`, `obsidian-bases` and `json-canvas` just teach the file formats.
+- `obsidian-cli` uses the `obsidian` command that ships with the Obsidian desktop app (turn it on in Settings, see https://help.obsidian.md/cli) and needs the app open. Don't install the unrelated npm package `obsidian-cli`.
+- `obsidian-headless` (`npm install -g obsidian-headless`, Node.js 22+), `defuddle` (`npm install -g defuddle`) and `knap` (Node.js 20+) are optional CLIs the skills offer to install when needed. Headless Sync/Publish needs an Obsidian account.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (7 plugins; hyperframes and obsidian are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
