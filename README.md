@@ -2,7 +2,7 @@
 
 A Claude Cowork / Claude Code plugin marketplace by **Race-Conz IT Solutions**, owned by Horace B. "Race" Briones — Proprietor & Project Manager.
 
-This repo bundles six plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
+This repo bundles seven plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
 
 ## Plugins
 
@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **claude-mem** | Persistent memory across Claude Code sessions: a background observer takes notes while you work, and the next session starts with a short index of what was done. Pulled from [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) (Apache-2.0), pinned to reviewed release v17.15.1. | 35 skills incl. `mem-search`, `make-plan`, `timeline-report`, `handoff`, plus the `mcp-search` MCP server and session hooks |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install claude-mem@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +52,22 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## claude-mem: what it does with your data
+
+- It is not just skills. It adds hooks on every prompt, tool call and session end, and runs a local worker (Bun + SQLite, web viewer on `http://localhost:37777`).
+- Memory is stored on your PC in `~/.claude-mem` (`claude-mem.db`, settings, screenshots under `media-v1/`). Nothing goes to cmem.ai unless you turn on Cloud Sync, which is opt-in and paid.
+- To write its notes it sends your tool activity (commands, file contents it read, outputs) to the AI provider you pick in setup. By default that is Claude through your own Claude login or API key.
+- Anonymous usage analytics (PostHog) and redacted error reports are **on by default**. Turn them off with the user environment variable `CLAUDE_MEM_TELEMETRY=0` (or `DO_NOT_TRACK=1`, or `npx claude-mem telemetry disable`).
+- Wrap anything secret in `<private>...</private>` and it is removed before storage. For client work under RA 10173, keep it local and do not enable Cloud Sync.
+- First run on Windows installs Bun and puts a launcher at `%LOCALAPPDATA%\claude-mem\bin\claude-mem.exe`. Restart Claude Code afterwards. `npx claude-mem doctor` checks the setup.
+- To update, review the newer upstream release and change the `sha` in `.claude-plugin/marketplace.json`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (7 plugins; hyperframes and claude-mem are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json

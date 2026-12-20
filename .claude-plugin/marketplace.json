@@ -102,6 +102,25 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "claude-mem",
+      "source": {
+        "source": "git-subdir",
+        "url": "thedotmack/claude-mem",
+        "path": "plugin",
+        "sha": "ece817f34596077871f6e16c4d986e109aa32e84"
+      },
+      "description": "Persistent memory across Claude Code sessions: records what each session did and gives the next session a short summary. Data stays in ~/.claude-mem on your PC. Pinned to reviewed release v17.15.1 (Apache-2.0). Needs Node.js; installs Bun and a local worker on first run. Usage analytics on by default: set CLAUDE_MEM_TELEMETRY=0 to turn off.",
+      "version": "17.15.1",
+      "category": "productivity",
+      "tags": [
+        "memory",
+        "context",
+        "sessions"
+      ],
+      "homepage": "https://github.com/thedotmack/claude-mem",
+      "license": "Apache-2.0"
     }
   ]
 }
