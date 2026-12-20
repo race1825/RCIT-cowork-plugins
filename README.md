@@ -14,6 +14,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **firecrawl** | Firecrawl's official plugin: search the live web, scrape a page into clean Markdown, read current docs, papers, filings and video transcripts, pull a site's brand or design system. Installs from [firecrawl/firecrawl-claude-plugin](https://github.com/firecrawl/firecrawl-claude-plugin) (MIT), pinned to a reviewed commit. | `firecrawl`, `firecrawl-deep-research`, `read-docs`, `design`, `brand-identity`, `seo-audit`, `video-transcripts` and 14 more |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +36,7 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install firecrawl@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +52,21 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## Firecrawl: what it needs
+
+- A free or paid Firecrawl account ([firecrawl.dev](https://www.firecrawl.dev)). The plugin talks to Firecrawl's hosted MCP server (`https://mcp.firecrawl.dev/v2/mcp-search`), so there is no CLI or local server to install.
+- After installing, run `/mcp`, pick **firecrawl** and sign in in the browser. Then run `/firecrawl:setup` to check it. No API key goes into the chat or into this repo.
+- In Cowork, connect it from the plugin's **Connectors** tab after installing.
+- Searches and page scrapes use Firecrawl credits. The skills also send Firecrawl short feedback on search results (no sensitive data); a team that opts out in Firecrawl is skipped.
+- It ships skills named `design` and `seo-audit`. If another plugin has a skill with the same name, Claude lists both, so call the one you want by name.
+- To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (7 plugins; hyperframes and firecrawl are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
@@ -81,7 +92,7 @@ RCIT-cowork-plugins/
 
 ## License
 
-MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0.
+MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0. `firecrawl` is not copied here either; it installs from [firecrawl/firecrawl-claude-plugin](https://github.com/firecrawl/firecrawl-claude-plugin) under MIT.
 
 ## About
 
