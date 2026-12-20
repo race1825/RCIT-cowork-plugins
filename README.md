@@ -14,6 +14,8 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **data** | Anthropic's Data plugin: SQL queries, data exploration and validation, statistics, charts and interactive HTML dashboards. Pulled from [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins/tree/main/data) (Apache-2.0), pinned to a reviewed commit. | `analyze`, `write-query`, `sql-queries`, `explore-data`, `validate-data`, `statistical-analysis`, `create-viz`, `data-visualization`, `build-dashboard`, `data-context-extractor` |
+| **legal** | Anthropic's Legal plugin: contract review against your playbook, NDA triage, compliance and vendor checks, legal briefs, risk assessment, templated responses. Pulled from [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins/tree/main/legal) (Apache-2.0), pinned to a reviewed commit. | `review-contract`, `triage-nda`, `compliance-check`, `vendor-check`, `legal-risk-assessment`, `legal-response`, `brief`, `meeting-briefing`, `signature-request` |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +37,8 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install data@rcit-cowork-plugins
+/plugin install legal@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +54,19 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## Data and Legal plugins: what to know
+
+- Both are Markdown skills only, with no hooks. `data` has one local Python helper that zips a generated skill folder; nothing calls the network on its own.
+- Each ships a `.mcp.json` listing optional connectors (data: BigQuery, Snowflake, Databricks, Hex, Amplitude, Atlassian; legal: Slack, Box, Egnyte, Atlassian, DocuSign). They do nothing until you sign in to one. Entries with an empty URL are placeholders.
+- **Legal is not legal advice, and its default playbook is US-based** (Delaware, New York, California). Before relying on it for Philippine clients, write your own positions in `.claude/legal.local.md`: RA 10173 (Data Privacy Act) and NPC rules, PH governing law and venue, RA 9184 for government procurement, your standard liability cap and NDA terms.
+- To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (8 plugins; hyperframes, data and legal are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
@@ -81,7 +92,7 @@ RCIT-cowork-plugins/
 
 ## License
 
-MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0.
+MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0. `data` and `legal` are not copied either; they install from [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) under Apache-2.0.
 
 ## About
 
