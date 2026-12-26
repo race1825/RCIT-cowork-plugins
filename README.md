@@ -2,7 +2,7 @@
 
 A Claude Cowork / Claude Code plugin marketplace by **Race-Conz IT Solutions**, owned by Horace B. "Race" Briones — Proprietor & Project Manager.
 
-This repo bundles six plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
+This repo bundles eight plugins built around RCIT's day-to-day delivery work for LGUs, cooperatives, hotels/resorts, and SMBs in the Bicol region.
 
 ## Plugins
 
@@ -14,6 +14,8 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 | **caveman** | Ultra-compressed output mode (~75% fewer tokens) for casual / low-stakes work. Explicit-invocation only. | `caveman` |
 | **video-use** | Edit raw footage into a finished video by conversation: cuts filler and dead air, color grades, burns subtitles, adds animation overlays, self-checks every cut. Vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT). | `video-use` (+ bundled `manim-video` reference) |
 | **hyperframes** | HeyGen's HTML-to-MP4 video framework: compositions, GSAP animation, captions, overlays, media, Figma, slideshows, Remotion ports. Pulled from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) (Apache-2.0), pinned to a reviewed commit. | `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`, `figma`, `slideshow`, `remotion-to-hyperframes` |
+| **ponytail** | Lazy senior dev mode: the smallest change that fully solves the task. Pulled from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT), pinned to a reviewed commit. | `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt`, `ponytail-gain`, `ponytail-help`, `ponytail-task-to-pr` |
+| **agent-skills** | Addy Osmani's engineering skills for spec, plan, build, test, review, security, and ship. Pulled from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT), pinned to a reviewed commit. | 26 skills, 5 review agents, and commands such as `/spec`, `/plan`, `/build`, `/ship` |
 
 ## Install in Claude Cowork (desktop & web)
 
@@ -35,6 +37,8 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 /plugin install caveman@rcit-cowork-plugins
 /plugin install video-use@rcit-cowork-plugins
 /plugin install hyperframes@rcit-cowork-plugins
+/plugin install ponytail@rcit-cowork-plugins
+/plugin install agent-skills@rcit-cowork-plugins
 ```
 
 ## Video plugins: what they need
@@ -50,12 +54,24 @@ This repo bundles six plugins built around RCIT's day-to-day delivery work for L
 - Some optional features call HeyGen, Google Gemini, Openverse or map tile services, and only when you ask for them.
 - To update, review the newer upstream commit and change the `sha` in `.claude-plugin/marketplace.json`.
 
+## Coding plugins: what they do on your machine
+
+**ponytail**
+- Its hooks need Node.js on `PATH`. They load its rules at the start of every session and into subagents. `/ponytail off` stops it for the session; `/ponytail default off` keeps it off until you call it.
+- In Claude Code it keeps a local cost and token board in `~/.config/ponytail/band/`, including task names. Turn off the **Task board** option to stop that. Nothing is sent out unless you set a webhook URL.
+- `/ponytail-task-to-pr` pushes branches and posts on GitHub, and runs only when you call it by name.
+
+**agent-skills**
+- Registers no hooks. Some skills suggest running tools such as Lighthouse, axe, or pa11y through `npx`, which downloads them.
+
+To update either one, review the newer upstream commit, then change its `sha` and `version` in `.claude-plugin/marketplace.json`.
+
 ## Repo structure
 
 ```
 RCIT-cowork-plugins/
 ├── .claude-plugin/
-│   └── marketplace.json          # Marketplace manifest (6 plugins; hyperframes is fetched from GitHub)
+│   └── marketplace.json          # Marketplace manifest (8 plugins; hyperframes, ponytail and agent-skills are fetched from GitHub)
 ├── plugins/
 │   ├── rcit-writing/
 │   │   ├── .claude-plugin/plugin.json
@@ -81,7 +97,7 @@ RCIT-cowork-plugins/
 
 ## License
 
-MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0.
+MIT. The `caveman` skill is adapted from [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (MIT) as a single-file opt-in skill. `video-use` is vendored from [browser-use/video-use](https://github.com/browser-use/video-use) (MIT, license kept in its folder). `hyperframes` is not copied here; it installs from [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) under Apache-2.0. `ponytail` and `agent-skills` are not copied either; they install from their authors' repositories under MIT.
 
 ## About
 

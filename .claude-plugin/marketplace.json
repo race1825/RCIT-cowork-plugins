@@ -102,6 +102,45 @@
         "./slideshow",
         "./remotion-to-hyperframes"
       ]
+    },
+    {
+      "name": "ponytail",
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "sha": "c01848810e995f356b91dfcf5d1d24fa8c5dda67"
+      },
+      "description": "Lazy senior dev mode by Dietrich Gebert: the smallest change that fully solves the task. Active in every session once installed; /ponytail off stops it. Pinned to a reviewed upstream commit (MIT). Hooks need Node.js.",
+      "version": "5.4.0",
+      "category": "productivity",
+      "tags": [
+        "coding",
+        "simplicity",
+        "yagni",
+        "review"
+      ],
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "license": "MIT"
+    },
+    {
+      "name": "agent-skills",
+      "source": {
+        "source": "github",
+        "repo": "addyosmani/agent-skills",
+        "sha": "702dac3bb2282d8c88c003acb15070e21331cd08"
+      },
+      "description": "Addy Osmani's engineering skills for the full development lifecycle: spec, plan, build, test, review, security, and ship. Pinned to a reviewed upstream commit (MIT). Registers no hooks.",
+      "version": "0.6.21",
+      "category": "development",
+      "tags": [
+        "engineering",
+        "spec",
+        "tdd",
+        "review",
+        "security"
+      ],
+      "homepage": "https://github.com/addyosmani/agent-skills",
+      "license": "MIT"
     }
   ]
 }
